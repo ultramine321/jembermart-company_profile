@@ -58,6 +58,12 @@ html:not(.homepage-preview-document) > .public-site > main { flex: 1 0 auto; }
 .jm-btn-white:hover { background: #fff1f2; border-color: #fff1f2; color: var(--jm-red-dark); }
 .text-link { display: inline-flex; align-items: center; gap: .45rem; color: var(--jm-red-dark); font-weight: 690; text-decoration: none; }
 .text-link:hover { color: var(--jm-red-dark); text-decoration: underline; text-underline-offset: .18em; }
+/* Bootstrap drops the fill and outline of a button reached with the keyboard; keep both. */
+.jm-btn-primary { --bs-btn-hover-bg: var(--jm-red-dark); --bs-btn-hover-border-color: var(--jm-red-dark); --bs-btn-hover-color: #fff; }
+.jm-btn-secondary { --bs-btn-hover-bg: var(--jm-tint); --bs-btn-hover-border-color: var(--jm-red); --bs-btn-hover-color: var(--jm-red-dark); }
+.jm-btn-white { --bs-btn-hover-bg: #fff1f2; --bs-btn-hover-border-color: #fff1f2; --bs-btn-hover-color: var(--jm-red-dark); }
+.btn.jm-btn:focus-visible { outline: 3px solid #d8394d; outline-offset: 4px; }
+.blend-hero .btn.jm-btn:focus-visible, .vendor-callout .btn.jm-btn:focus-visible { outline-color: #fff; }
 .button-row { display: flex; flex-wrap: wrap; gap: .65rem; }
 
 /* Full-width banner: the photo fills one side and fades into the red gradient behind the text. */
@@ -286,7 +292,7 @@ html:not(.homepage-preview-document) > .public-site > main { flex: 1 0 auto; }
 .service-wizard .vendor-heading h3 { font-size: 1.45rem; margin: .3rem 0 .45rem; }
 .service-wizard .vendor-heading .hero-lead { font-size: .9rem; }
 .service-wizard .vendor-stepper { gap: .25rem; }
-.service-wizard .vendor-stepper li { padding: .35rem .15rem; gap: .28rem; font-size: .72rem; }
+.service-wizard .vendor-stepper li { padding: .35rem .15rem; gap: .28rem; font-size: .75rem; }
 .service-wizard .vendor-form { box-shadow: none; }
 .service-help-actions { margin-top: 1rem; }
 .service-requirements { padding-left: 1.15rem; }

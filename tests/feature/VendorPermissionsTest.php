@@ -143,4 +143,59 @@ final class VendorPermissionsTest extends CIUnitTestCase
         (new AdminVendorManagement($this->db))->archive($second, 2, $this->roles['super_admin'], true);
         $this->assertSame([$this->application], $archived());
     }
+
+    public function testArchivedApplicationCanBePurgedWithItsFilesBySuperAdminOnly(): void
+    {
+        $path = 'admin/pengajuan-vendor/hapus-permanen/' . $this->application;
+        $kept = $this->addApplication('F');
+        $now = gmdate('Y-m-d H:i:s');
+        $folders = [];
+        $addFile = function (int $application, ?int $previous = null) use (&$folders, $now): int {
+            $batch = bin2hex(random_bytes(16));
+            $name = bin2hex(random_bytes(16)) . '.pdf';
+            $folders[$application][] = $folder = WRITEPATH . 'uploads/vendor/' . $batch;
+            mkdir($folder, 0700, true);
+            file_put_contents($folder . '/' . $name, '%PDF-1.4 uji');
+            $this->db->table('vendor_documents')->insert(['application_id' => $application, 'supersedes_id' => $previous, 'document_type' => 'ktp', 'storage_key' => $batch . '/' . $name, 'original_name' => 'ktp.pdf', 'mime_type' => 'application/pdf', 'size_bytes' => 12, 'created_at' => $now, 'updated_at' => $now]);
+
+            return (int) $this->db->insertID();
+        };
+        try {
+            $addFile($this->application, $addFile($this->application));
+            $addFile($kept);
+            $this->db->table('application_status_histories')->insert(['application_id' => $this->application, 'actor_type' => 'vendor', 'new_status' => 'pending_review', 'created_at' => $now, 'updated_at' => $now]);
+
+            // An application outside the archive can never be purged.
+            $this->postAs('super_admin', $path, ['version' => '1', 'confirm' => '1'])->assertStatus(303);
+            $this->assertSame(2, $this->db->table('vendor_applications')->countAllResults());
+            (new AdminVendorManagement($this->db))->archive($this->application, 1, $this->roles['super_admin']);
+            foreach (['reviewer', 'content_editor'] as $role) {
+                $this->auth($role)->get($path)->assertStatus(403);
+                $this->postAs($role, $path, ['version' => '2', 'confirm' => '1'])->assertStatus(403);
+            }
+            $this->assertStringContainsString('Tindakan ini tidak dapat dibatalkan', $this->auth('super_admin')->get($path)->getBody());
+            $this->postAs('super_admin', $path, ['version' => '2'])->assertStatus(422);
+            $this->postAs('super_admin', $path, ['version' => '1', 'confirm' => '1'])->assertStatus(303);
+            $this->assertSame(2, $this->db->table('vendor_applications')->countAllResults());
+            $this->assertDirectoryExists($folders[$this->application][0]);
+
+            $this->postAs('super_admin', $path, ['version' => '2', 'confirm' => '1'])->assertStatus(303);
+            $this->assertSame([$kept], array_map('intval', array_column($this->db->table('vendor_applications')->get()->getResultArray(), 'id')));
+            foreach (['vendor_documents' => 1, 'application_status_histories' => 0, 'companies' => 1] as $table => $count) {
+                $this->assertSame($count, $this->db->table($table)->countAllResults(), $table);
+            }
+            foreach ($folders[$this->application] as $folder) {
+                $this->assertDirectoryDoesNotExist($folder);
+            }
+            $this->assertDirectoryExists($folders[$kept][0]);
+            $log = $this->db->table('admin_activity_logs')->where('action', 'purge_vendor')->get()->getRowArray();
+            $this->assertStringContainsString(str_repeat('C', 24), $log['summary']);
+            $this->assertStringNotContainsString('Usaha Uji Izin', $log['summary']);
+        } finally {
+            foreach (array_merge(...array_values($folders)) as $folder) {
+                array_map('unlink', glob($folder . '/*') ?: []);
+                @rmdir($folder);
+            }
+        }
+    }
 }

@@ -159,7 +159,11 @@
         node.tabIndex = 0;
         if (node.getAttribute('aria-hidden') === 'true') node.removeAttribute('aria-hidden');
         const target = read(node);
-        if (target) node.setAttribute('aria-label', 'Petunjuk edit: ' + target.title);
+        if (!target) return;
+        // A plain text block may only carry a label together with a role; a link keeps its visible text in the label.
+        if (node.matches('p, div, span') && !node.hasAttribute('role')) node.setAttribute('role', 'group');
+        const text = node.matches('a, button') ? node.textContent.replace(/\s+/g, ' ').trim() : '';
+        node.setAttribute('aria-label', (text ? text + ' · ' : '') + 'Petunjuk edit: ' + target.title);
     };
     const bindFrame = frame => {
         const doc = frame.contentDocument;

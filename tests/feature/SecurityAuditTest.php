@@ -274,16 +274,22 @@ final class SecurityAuditTest extends CIUnitTestCase
         }
     }
 
-    public function testExternalStylesheetsArePinned(): void
+    public function testStylesheetsAreServedByThisSiteAndMatchTheOfficialRelease(): void
     {
         foreach (['', 'pengajuan-vendor', 'admin/login'] as $path) {
-            preg_match_all('/<link[^>]+https:\/\/cdn[^>]+>/', $this->withSession([])->get($path)->response()->getBody(), $links);
+            preg_match_all('/<link[^>]+rel="stylesheet"[^>]*>/', $this->withSession([])->get($path)->response()->getBody(), $links);
             $this->assertNotSame([], $links[0], $path);
             foreach ($links[0] as $link) {
-                if (str_contains($link, 'stylesheet')) {
-                    $this->assertMatchesRegularExpression('/integrity="sha384-[^"]+" crossorigin="anonymous"/', $link, $path);
-                }
+                $this->assertStringContainsString('href="' . esc(base_url('assets/'), 'attr'), $link, $path);
             }
+        }
+        // Checksums published for these releases. Git on Windows may change the line endings.
+        foreach ([
+            'bootstrap-5.3.9/bootstrap.min.css' => 'yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX',
+            'bootstrap-icons-1.13.2/bootstrap-icons.min.css' => 'nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ',
+        ] as $file => $checksum) {
+            $css = str_replace("\r\n", "\n", file_get_contents(FCPATH . 'assets/vendor/' . $file));
+            $this->assertSame($checksum, base64_encode(hash('sha384', $css, true)), $file);
         }
     }
 

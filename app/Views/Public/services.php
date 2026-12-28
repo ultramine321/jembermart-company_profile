@@ -12,7 +12,7 @@
         </div>
     </div>
     <figure class="blend-media services-media"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'image_key') ?>>
-        <img src="<?= esc($heroImage ?? base_url('assets/images/ritel-ilustrasi.webp'), 'attr') ?>" alt="<?= $heroImage === null ? 'Ilustrasi suasana belanja' : 'Banner layanan Jember Mart' ?>" width="1440" height="960" fetchpriority="high"<?= ! empty($hero['draft_image']) ? ' data-draft-image' : '' ?>>
+        <img src="<?= esc($heroImage ?? base_url('assets/images/ritel-ilustrasi.webp'), 'attr') ?>"<?= $heroImage === null && empty($isHomepagePreview) ? ' srcset="' . esc(base_url('assets/images/ritel-ilustrasi-768.webp'), 'attr') . ' 768w, ' . esc(base_url('assets/images/ritel-ilustrasi.webp'), 'attr') . ' 1440w" sizes="(max-width: 780px) 100vw, 70vw"' : '' ?> alt="<?= $heroImage === null ? 'Ilustrasi suasana belanja' : 'Banner layanan Jember Mart' ?>" width="1440" height="960" fetchpriority="high"<?= ! empty($hero['draft_image']) ? ' data-draft-image' : '' ?>>
     </figure>
 </section>
 

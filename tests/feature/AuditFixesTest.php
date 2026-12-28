@@ -211,4 +211,24 @@ final class AuditFixesTest extends CIUnitTestCase
         $this->assertStringContainsString(url_to('public.privacy'), $this->get('sitemap.xml')->response()->getBody());
         $this->assertStringContainsString('Sitemap: ', $this->get('robots.txt')->response()->getBody());
     }
+
+    public function testCompanyDataForSearchEnginesUsesOnlyFilledFieldsAndCannotCloseTheScript(): void
+    {
+        helper(['url', 'public_site']);
+        $json = jm_organization_json(['display_name' => 'Jember Mart </script><b>', 'contact_phone' => '', 'address' => 'Jl. Uji']);
+        $this->assertStringNotContainsString('<', $json);
+        $data = json_decode($json, true);
+        $this->assertSame('Jember Mart </script><b>', $data['name']);
+        $this->assertSame('Jl. Uji', $data['address']);
+        $this->assertArrayNotHasKey('telephone', $data);
+
+        $description = function (string $path): string {
+            Services::resetSingle('response');
+            Services::resetSingle('renderer');
+            preg_match('/<meta name="description" content="([^"]*)"/', $this->withSession([])->get($path)->response()->getBody(), $match);
+
+            return $match[1];
+        };
+        $this->assertNotSame($description('/'), $description('tentang'));
+    }
 }

@@ -44,7 +44,7 @@
     #produk .product-card .card-copy { gap: .6rem; padding: .85rem; }
     #produk .product-card h3 { font-size: 1.05rem; }
     #produk .product-card .card-copy > p:not(.category-caption), #produk .product-description p, #produk .product-description-preview { font-size: .88rem; }
-    #produk .product-card .category-caption { font-size: .72rem; padding: .25rem .5rem; }
+    #produk .product-card .category-caption { font-size: .75rem; padding: .25rem .5rem; }
     #produk .product-visual img { padding: .7rem; }
     #produk .product-image-fallback i { width: 56px; height: 56px; font-size: 1.6rem; border-radius: 16px; }
     #produk .product-image-fallback { font-size: .75rem; padding: .75rem; }

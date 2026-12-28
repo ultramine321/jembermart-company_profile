@@ -324,3 +324,18 @@ function jm_branch_map(array $branch): array
         'directions' => $location === '' ? null : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($location),
     ];
 }
+
+/** Company data for search engines. Only fields that the admin has filled in are included. */
+function jm_organization_json(array $profile): string
+{
+    $email = jm_contact_email($profile['contact_email'] ?? null);
+    $data = array_filter([
+        '@context' => 'https://schema.org', '@type' => 'Organization',
+        'name' => $profile['display_name'] ?? 'Jember Mart', 'url' => url_to('public.home'),
+        'logo' => jm_media_url('logo', $profile['logo_key'] ?? null) ?? base_url('assets/images/jember-mart-icon.png'),
+        'description' => trim($profile['description'] ?? ''), 'address' => trim($profile['address'] ?? ''),
+        'telephone' => trim($profile['contact_phone'] ?? ''), 'email' => $email ?? '',
+    ], static fn (string $value): bool => $value !== '');
+
+    return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+}

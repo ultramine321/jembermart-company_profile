@@ -231,6 +231,52 @@ class AdminVendorManagement extends AdminWrite
     }
 
     /**
+     * Permanently deletes one archived application with its company data, products, history and files.
+     * The activity log keeps only the registration number.
+     *
+     * @return bool False when the data is gone but some files could not be removed.
+     */
+    public function purge(int $id, int $version, int $actor): bool
+    {
+        $this->requirePermission($actor, 'vendor_manage');
+        $batches = $this->transaction(function () use ($id, $version, $actor): array {
+            $query = $this->db->table('vendor_applications')->where('id', $id)->getCompiledSelect();
+            $row = $this->db->query($query . ($this->db->DBDriver === 'MySQLi' ? ' FOR UPDATE' : ''))->getRowArray();
+            if ($row === null || $row['deleted_at'] === null || (int) $row['version'] !== $version) {
+                throw new InvalidArgumentException('Pengajuan telah berubah atau tidak berada dalam Arsip. Muat ulang daftar dan coba lagi.');
+            }
+            $keys = array_column($this->db->table('vendor_documents')->select('storage_key')->where('application_id', $id)->get()->getResultArray(), 'storage_key');
+            // Newer versions point at older ones, so the links go first.
+            $steps = [
+                $this->db->table('vendor_documents')->where('application_id', $id)->update(['supersedes_id' => null]),
+                $this->db->table('vendor_documents')->where('application_id', $id)->delete(),
+                $this->db->table('application_status_histories')->where('application_id', $id)->delete(),
+                $this->db->table('vendor_products')->where('application_id', $id)->delete(),
+                $this->db->table('vendor_applications')->where('id', $id)->delete(),
+                $this->db->table('companies')->where('id', $row['company_id'])->delete(),
+            ];
+            if (in_array(false, $steps, true)) {
+                throw new \RuntimeException('Pengajuan gagal dihapus permanen.');
+            }
+            $this->audit($actor, 'purge_vendor', 'vendor_application', $id, 'Pengajuan ' . $row['registration_number'] . ' dihapus permanen beserta dokumennya.');
+
+            return array_values(array_unique(array_map('dirname', $keys)));
+        });
+
+        // After the commit, so a failed transaction never leaves an application without its files.
+        $files = new VendorFiles(config(VendorPortal::class));
+        $removed = true;
+        foreach ($batches as $batch) {
+            if (VendorFiles::validToken($batch) && ! $files->discardArchive($batch)) {
+                $removed = false;
+                log_message('critical', 'Purged vendor files remain in uploads/vendor/{batch}. Delete this folder manually.', ['batch' => $batch]);
+            }
+        }
+
+        return $removed;
+    }
+
+    /**
      * Archives every given application, or none when one of them has changed.
      *
      * @param array<int, int> $versions Version of each application, keyed by application ID.
