@@ -192,7 +192,7 @@ Yang perlu diingat:
 
 ![Hapus massal dibatalkan](panduan-admin/produk_gagal.jpg)
 
-> **Penting:** Konten yang dihapus hilang permanen dan nggak bisa dikembalikan dari panel admin. Kalau cuma mau menyembunyikan, buka Edit lalu hilangkan centang **Aktif**. Pengecualiannya Pengajuan Vendor, yang dipindahkan ke Arsip dan bisa dipulihkan.
+> **Penting:** Konten yang dihapus hilang permanen dan nggak bisa dikembalikan dari panel admin. Kalau cuma mau menyembunyikan, buka Edit lalu hilangkan centang **Aktif**. Pengecualiannya Pengajuan Vendor, yang dipindahkan ke Arsip dan bisa dipulihkan, kecuali kalau dihapus permanen dari Arsip.
 
 ### Pesan yang sering muncul
 
@@ -1112,6 +1112,8 @@ Untuk mengembalikannya, klik **Arsip** (2 pada gambar daftar). Buka pengajuannya
 ![Arsip Pengajuan Vendor](panduan-admin/ven_arsip.jpg)
 
 ![Memulihkan dari Arsip](panduan-admin/ven_pulih.jpg)
+
+Kalau vendor minta datanya dihapus, buka pengajuannya dari **Arsip**, klik **Hapus permanen**, centang pernyataannya, lalu klik **Hapus permanen** lagi. Data perusahaan, produk, semua dokumen (termasuk KTP), dan riwayatnya hilang dan nggak bisa dikembalikan. Cuma Super Admin yang bisa melakukannya.
 
 ### Siapa yang bisa akses
 

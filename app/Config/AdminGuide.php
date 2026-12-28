@@ -174,7 +174,7 @@ final class AdminGuide
                     $notes[] = 'Arsip hanya dapat dibuka Super Admin. Data dan dokumen tetap tersimpan, tetapi disembunyikan dari Admin Vendor dan Cek Status.';
                 } elseif ($manage) {
                     $tasks['Menambah dan mengubah data'] = ['Klik Tambah pengajuan untuk data dari jalur lain, atau Edit untuk memperbarui data yang sudah ada.', 'Pengajuan yang disimpan perlu ditinjau kembali.'];
-                    $tasks['Memindahkan ke Arsip'] = ['Klik Hapus, atau centang beberapa pengajuan lalu gunakan tombol hapus. Periksa konfirmasi sebelum melanjutkan.', 'Buka Arsip jika ingin memulihkan pengajuan.'];
+                    $tasks['Memindahkan ke Arsip'] = ['Klik Hapus, atau centang beberapa pengajuan lalu gunakan tombol hapus. Periksa konfirmasi sebelum melanjutkan.', 'Buka Arsip jika ingin memulihkan pengajuan atau menghapusnya permanen.'];
                 } else {
                     $notes[] = 'Admin Vendor dapat membaca dokumen, menyetujui, atau menolak pengajuan. Penolakan wajib disertai alasan.';
                 }
@@ -223,7 +223,7 @@ final class AdminGuide
             $notes[] = $application['status'] === 'needs_revision' ? 'Pengajuan menunggu vendor mengirim perbaikan. Lihat bagian yang diminta pada Riwayat Status.' : 'Pilihan keputusan mengikuti status pengajuan dan hak akses Anda. Lihat keputusan yang sudah tersimpan pada Riwayat Status.';
         }
         if ($manage && ! $archived) {
-            $tasks['Mengelola data'] = ['Edit data pengajuan memulai peninjauan ulang. Hapus pengajuan memindahkan data ke Arsip dan dapat dipulihkan.', 'Jika vendor kehilangan kode revisi, pastikan identitas penanggung jawab, buka Vendor kehilangan kode revisi?, lalu klik Buat kode revisi baru. Kode lama langsung tidak berlaku.'];
+            $tasks['Mengelola data'] = ['Edit data pengajuan memulai peninjauan ulang. Hapus pengajuan memindahkan data ke Arsip dan dapat dipulihkan. Dari Arsip, Super Admin dapat menghapusnya permanen, misalnya saat vendor meminta datanya dihapus.', 'Jika vendor kehilangan kode revisi, pastikan identitas penanggung jawab, buka Vendor kehilangan kode revisi?, lalu klik Buat kode revisi baru. Kode lama langsung tidak berlaku.'];
         }
         return self::guide('Memeriksa satu pengajuan vendor beserta dokumen dan riwayat peninjauannya.', $archived ? 'Pengajuan dalam Arsip disembunyikan dari Admin Vendor dan Cek Status sampai dipulihkan.' : 'Keputusan yang disimpan dapat dibaca vendor di Cek Status menggunakan nomor registrasi dan email.', $tasks, $notes);
     }
@@ -232,6 +232,7 @@ final class AdminGuide
     {
         $impact = match ($kind) {
             'applications' => 'Pengajuan dipindahkan ke Arsip. Dokumen dan riwayat tetap tersimpan; Super Admin dapat memulihkannya.',
+            'purge' => 'Data, dokumen, dan riwayat pengajuan dihapus permanen dan tidak dapat dipulihkan.',
             'activities' => 'Catatan terpilih dihapus permanen. Tindakan penghapusan ikut dicatat sebagai aktivitas baru.',
             'messages' => 'Pesan terpilih dihapus permanen dan tidak dapat dikembalikan.',
             default => match ($resource) {

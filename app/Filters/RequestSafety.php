@@ -36,6 +36,12 @@ class RequestSafety implements FilterInterface
         return preg_match('~(?:\A|/)(?<!admin/)(?:layanan|pengajuan-vendor)\z~', trim($request->getUri()->getPath(), '/')) === 1;
     }
 
+    /** Hostinger's free preview address. Search engines should only list the official domain. */
+    public static function temporaryAddress(IncomingRequest $request): bool
+    {
+        return preg_match('~(?:\A|\.)hostingersite\.com\z~i', $request->getUri()->getHost()) === 1;
+    }
+
     public function before(RequestInterface $request, $arguments = null)
     {
         if (! $request instanceof IncomingRequest || ! in_array($request->getMethod(), ['POST', 'PUT', 'PATCH'], true)) {
@@ -77,6 +83,9 @@ class RequestSafety implements FilterInterface
                 $response->setHeader('X-Robots-Tag', 'noindex, nofollow');
             }
         }
+        if ($request instanceof IncomingRequest && self::temporaryAddress($request)) {
+            $response->setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
         if (! headers_sent()) {
             header_remove('X-Powered-By');
         }
@@ -85,7 +94,7 @@ class RequestSafety implements FilterInterface
                 $response->setHeader('Strict-Transport-Security', 'max-age=31536000');
             }
             $ancestors = $preview ? "'self'" : "'none'";
-            $response->setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' https://www.openstreetmap.org https://www.google.com; frame-ancestors {$ancestors}; object-src 'none'; base-uri 'self'; form-action 'self'");
+            $response->setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' https://www.openstreetmap.org https://www.google.com; frame-ancestors {$ancestors}; object-src 'none'; base-uri 'self'; form-action 'self'");
         }
 
         return $response;

@@ -100,7 +100,7 @@ final class PromoCarouselTest extends CIUnitTestCase
         $now = gmdate('Y-m-d H:i:s');
         foreach ([4, 2, 1, 3] as $order) $this->db->table('promo_slides')->insert(['title' => 'Slide ' . $order, 'display_order' => $order, 'is_active' => 1, 'created_at' => $now, 'updated_at' => $now]);
         $html = $this->get('promo')->getBody();
-        $this->assertSame(3, substr_count($html, '<article class="promo-carousel-slide'));
+        $this->assertSame(3, substr_count($html, '<div class="promo-carousel-slide'));
         $this->assertStringNotContainsString('Slide 4', $html);
         $list = $this->withSession(['jembermart_admin_auth' => ['id' => $this->admins['content_editor'], 'version' => 1, 'last_activity' => time(), 'expires' => time() + 3600]])->get('admin/promo/banner-carousel')->getBody();
         $this->assertSame(1, substr_count($list, 'Belum tampil, carousel sudah berisi 3 slide'));

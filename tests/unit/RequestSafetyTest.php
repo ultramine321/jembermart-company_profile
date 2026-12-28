@@ -35,4 +35,12 @@ final class RequestSafetyTest extends CIUnitTestCase
             $this->assertStringContainsString('no-store', $response->getHeaderLine('Cache-Control'));
         }
     }
+
+    public function testTemporaryHostingAddressIsNeverIndexed(): void
+    {
+        foreach (['https://contoh-uji-54.hostingersite.com/' => 'noindex, nofollow', 'https://jembermart.example/' => '', 'https://hostingersite.com.example/' => ''] as $url => $expected) {
+            $request = new \CodeIgniter\HTTP\IncomingRequest(new \Config\App(), new \CodeIgniter\HTTP\URI($url), null, new \CodeIgniter\HTTP\UserAgent());
+            $this->assertSame($expected, RequestSafety::protect($request, service('response', null, false))->getHeaderLine('X-Robots-Tag'), $url);
+        }
+    }
 }

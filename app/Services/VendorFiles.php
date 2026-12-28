@@ -233,9 +233,13 @@ class VendorFiles
         $this->discardDirectory('staging', $draft);
     }
 
-    public function discardArchive(string $batch): void
+    /** True when nothing of this batch is left on disk. */
+    public function discardArchive(string $batch): bool
     {
         $this->discardDirectory('vendor', $batch);
+        clearstatcache();
+
+        return ! is_dir($this->directory('vendor', $batch));
     }
 
     /** Files older than this belong to drafts that can no longer be opened. */

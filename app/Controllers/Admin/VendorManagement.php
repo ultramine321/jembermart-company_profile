@@ -98,6 +98,40 @@ class VendorManagement extends Manage
         return $this->archiveAction((int) $id, true);
     }
 
+    public function confirmPurge(string $id): ResponseInterface
+    {
+        return $this->purgePage((int) $id);
+    }
+
+    /** Permanent. Only archived applications, and only after the admin ticks the confirmation. */
+    public function purge(string $id): ResponseInterface
+    {
+        if ($this->request->getPost('confirm') !== '1') {
+            return $this->purgePage((int) $id, 'Centang pernyataan di bawah sebelum menghapus permanen.', 422);
+        }
+        try {
+            $removed = (new AdminVendorManagement(db_connect()))->purge((int) $id, $this->version('version'), $this->actor());
+            session()->setFlashdata($removed ? 'admin_notice' : 'admin_error', $removed
+                ? 'Pengajuan, dokumen, dan riwayatnya sudah dihapus permanen.'
+                : 'Data pengajuan sudah dihapus, tetapi sebagian berkas belum terhapus dari server. Minta pengelola server memeriksa log.');
+        } catch (InvalidArgumentException $error) {
+            session()->setFlashdata('admin_error', $error->getMessage());
+        } catch (Throwable $error) {
+            log_message('error', 'Admin vendor purge failed ({class}).', ['class' => $error::class]);
+            session()->setFlashdata('admin_error', 'Pengajuan belum dapat dihapus permanen. Coba kembali.');
+        }
+
+        return redirect()->to(url_to('admin.vendors') . '?arsip=1', 303);
+    }
+
+    private function purgePage(int $id, ?string $error = null, int $status = 200): ResponseInterface
+    {
+        $data = $this->found(model(AdminVendorModel::class)->detail($id, true));
+        $this->found($data['application']['deleted_at'] === null ? null : $data);
+
+        return $this->render('Admin/vendor_purge', $data + ['pageTitle' => 'Hapus Permanen Pengajuan Vendor', 'error' => $error], $status);
+    }
+
     public function renewCode(string $id): ResponseInterface
     {
         try {

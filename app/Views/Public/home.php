@@ -16,7 +16,7 @@ $home = url_to('public.home');
         </div>
     </div>
     <figure class="blend-media"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'image_key') ?>>
-        <img src="<?= esc($heroImage ?? base_url('assets/images/ritel-ilustrasi.webp'), 'attr') ?>" alt="<?= $heroImage === null ? 'Ilustrasi kegiatan ritel Jember Mart' : 'Banner beranda ' . esc($company, 'attr') ?>" width="1440" height="960" fetchpriority="high"<?= ! empty($hero['draft_image']) ? ' data-draft-image' : '' ?>>
+        <img src="<?= esc($heroImage ?? base_url('assets/images/ritel-ilustrasi.webp'), 'attr') ?>"<?= $heroImage === null && empty($isHomepagePreview) ? ' srcset="' . esc(base_url('assets/images/ritel-ilustrasi-768.webp'), 'attr') . ' 768w, ' . esc(base_url('assets/images/ritel-ilustrasi.webp'), 'attr') . ' 1440w" sizes="(max-width: 780px) 100vw, 70vw"' : '' ?> alt="<?= $heroImage === null ? 'Ilustrasi kegiatan ritel Jember Mart' : 'Banner beranda ' . esc($company, 'attr') ?>" width="1440" height="960" fetchpriority="high"<?= ! empty($hero['draft_image']) ? ' data-draft-image' : '' ?>>
     </figure>
 </section>
 

@@ -27,10 +27,10 @@ $hours = (int) ($portal->draftLifetime / 3600);
         <h2>Penyimpanan</h2>
         <ul>
             <li>Draf yang belum dikirim tidak dapat dibuka lagi setelah <?= $hours ?> jam tanpa aktivitas. Berkasnya kemudian dibersihkan secara berkala.</li>
-            <li>Pengajuan yang sudah dikirim tetap disimpan sebagai riwayat peninjauan, termasuk versi dokumen yang diganti saat revisi.</li>
+            <li>Pengajuan yang sudah dikirim tetap disimpan sebagai riwayat peninjauan, termasuk versi dokumen yang diganti saat revisi, sampai dihapus permanen oleh Super Admin.</li>
         </ul>
         <h2>Cookie dan layanan pihak ketiga</h2>
-        <p>Website memakai cookie sesi untuk menjaga formulir dan akses Cek Status. Tampilan website memuat berkas dari jsDelivr, dan peta lokasi dimuat dari Google Maps. Layanan tersebut dapat menerima alamat IP Anda saat halaman dibuka.</p>
+        <p>Website memakai cookie sesi untuk menjaga formulir dan akses Cek Status. Peta lokasi dimuat dari Google Maps. Layanan tersebut dapat menerima alamat IP Anda saat halaman dibuka.</p>
         <h2>Perbaikan atau penghapusan data</h2>
         <p>Untuk menanyakan, memperbaiki, atau meminta penghapusan data pengajuan, hubungi kami
             <?php if ($email !== null): ?>melalui <a class="text-link" href="<?= esc(jm_mailto_url($email), 'attr') ?>"><?= esc($email) ?></a><?php else: ?>melalui <a class="text-link" href="<?= esc(url_to('public.about') . '#kontak', 'attr') ?>">halaman kontak</a><?php endif ?>
