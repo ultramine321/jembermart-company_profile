@@ -58,8 +58,6 @@ $aboutHeroImage = $profile['preview_hero_image_url'] ?? $aboutBackground['image'
     </section>
 <?php endif ?>
 
-<?= $this->include('Public/Components/strengths') ?>
-
 <section class="jm-section section-soft" id="lokasi" aria-labelledby="location-heading">
     <div class="jm-container">
         <h2 id="location-heading" class="section-title">Lokasi Cabang</h2>

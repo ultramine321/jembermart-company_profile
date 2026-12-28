@@ -19,7 +19,6 @@ class SectionTitles
         'home_other' => ['Beranda', 'Subjudul produk lainnya', 'Produk Lainnya', 120],
         'home_latest_promo' => ['Beranda', 'Judul Promo Terbaru', 'Promo Terbaru', 120],
         'home_latest_promo_link' => ['Beranda', 'Tautan ke semua promo', 'Lihat Semua Promo', 60],
-        'home_strengths' => ['Beranda dan Tentang Kami', 'Judul Keunggulan', 'Keunggulan Kami', 120],
         'promo_active' => ['Promo', 'Judul Promo Aktif', 'Promo Aktif', 120],
         'promo_active_intro' => ['Promo', 'Pengantar Promo Aktif', 'Temukan penawaran yang sedang berlangsung. Lihat detail untuk informasi dan ketentuan setiap promo.', 300],
         'promo_products' => ['Detail promo', 'Judul barang promo', 'Barang yang Promo', 120],

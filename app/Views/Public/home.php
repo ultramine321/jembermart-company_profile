@@ -97,7 +97,6 @@ $productBackgroundImage = $productsBackground['preview_image_url'] ?? $productBa
     </div>
 </section>
 
-<?= $this->include('Public/Components/strengths') ?>
 <div class="logo-pattern">
 <section class="jm-section" id="promo-terbaru" aria-labelledby="latest-promo-heading">
     <div class="jm-container">
