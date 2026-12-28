@@ -254,6 +254,12 @@ html:not(.homepage-preview-document) > .public-site > main { flex: 1 0 auto; }
 .homepage-preview-document { overflow: hidden; }
 .public-site .header-inner { min-height: 62px; }
 .public-site .brand-symbol { width: 32px; height: 32px; flex-basis: 32px; border-radius: 7px; }
+/* Uploaded logo keeps its own proportions; the 32px square is only for the JM fallback. */
+.public-site .brand-image { width: auto; height: 60px; max-width: 150px; flex: 0 0 auto; border-radius: 0; }
+.public-site .footer-brand .brand-image { padding: .2rem .35rem; border-radius: 9px; }
+@media (max-width: 780px) { .public-site .brand-image { height: 50px; max-width: 120px; } }
+@media (max-width: 375px) { .public-site .site-header .brand-image { max-width: 88px; } }
+@media (max-width: 355px) { .public-site .site-header .brand-image { max-width: 56px; } }
 .public-site .nav-item-link { font-size: .86rem; }
 .public-site .site-nav { gap: clamp(.75rem, 2vw, 1.6rem); }
 .public-site .nav-vendor { min-height: 36px; padding: .48rem .75rem; }
@@ -261,6 +267,8 @@ html:not(.homepage-preview-document) > .public-site > main { flex: 1 0 auto; }
     .public-site .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
     .public-site .site-nav { grid-column: 2; }
 }
+@media (min-width: 781px) and (max-width: 1180px) { .public-site .header-inner { grid-template-columns: 1fr auto; } }
+@media (min-width: 781px) and (max-width: 900px) { .public-site .site-header .brand-image { max-width: 92px; } }
 .public-site .home-hero h1 { font-size: clamp(2.3rem, 4.5vw, 3.75rem); }
 .public-site .category-section { padding-block: clamp(2rem, 4vw, 3.25rem); }
 .public-site .footer-grid { grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr)); gap: 1.4rem 2.1rem; }
