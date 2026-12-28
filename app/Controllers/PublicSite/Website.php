@@ -43,7 +43,6 @@ class Website extends BaseController
     public function about(): string
     {
         return $this->renderPage('about', 'Tentang Kami', [
-            'strengths' => model(PublicContentModel::class)->section('strength'),
             'branches' => model(PublicContentModel::class)->branches(),
         ]);
     }
