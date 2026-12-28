@@ -93,6 +93,7 @@ final class PartnersTest extends CIUnitTestCase
 
     public function testApplicationAndStatusCheckAreOpenedFromThePartnerPage(): void
     {
+        config(\Config\VendorPortal::class)->open = true;
         $this->get('pengajuan-vendor')->assertRedirectTo(url_to('public.vendor'));
         $html = $this->get('kemitraan-umkm')->getBody();
         $this->assertStringContainsString('action="' . url_to('vendor.start') . '"', $html);
@@ -102,6 +103,25 @@ final class PartnersTest extends CIUnitTestCase
         $this->assertStringContainsString('Kemitraan UMKM</a>', $menu[0]);
         $this->assertStringNotContainsString('Cek Status', $menu[0]);
         $this->assertStringNotContainsString('Ajukan Produk', $menu[0]);
+        $this->withSession([])->get('cek-status')->assertStatus(200);
+    }
+
+    public function testNothingPublicInvitesVendorApplicationsWhileTheyAreClosed(): void
+    {
+        foreach (['/', 'promo', 'tentang', 'layanan', 'kemitraan-umkm'] as $path) {
+            \Config\Services::resetSingle('response');
+            \Config\Services::resetSingle('renderer');
+            $html = $this->withSession([])->get($path)->getBody();
+            foreach (['vendor-callout', 'pengajuan-vendor', 'pengajuan', 'Daftar jadi mitra', 'cek-status', 'data-vendor-guide', 'data-vendor-form'] as $hidden) {
+                $this->assertStringNotContainsStringIgnoringCase($hidden, $html, $path . ': ' . $hidden);
+            }
+            $this->assertStringContainsString('Kemitraan UMKM</a>', $html, $path);
+        }
+        // Hiding the button is not enough: a direct request must not start an application either.
+        $token = [csrf_token() => csrf_hash()];
+        $this->withSession($token)->post('pengajuan-vendor/mulai', $token)->assertRedirectTo(url_to('public.vendor'));
+        $this->assertNull(session()->get('vendor_application_draft'));
+        // Vendors who already applied can still follow their application.
         $this->withSession([])->get('cek-status')->assertStatus(200);
     }
 }

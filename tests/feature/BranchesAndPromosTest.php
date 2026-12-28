@@ -97,6 +97,7 @@ final class BranchesAndPromosTest extends CIUnitTestCase
 
     public function testHomepageShowsFourLatestCurrentPromosThenTheVendorCallout(): void
     {
+        config(\Config\VendorPortal::class)->open = true;
         $now = time();
         for ($i = 0; $i < 6; $i++) {
             $this->db->table('promos')->insert(['title' => 'Promo Uji ' . $i, 'slug' => 'promo-uji-' . $i, 'description' => 'Deskripsi promo uji', 'banner_key' => 'missing.png', 'starts_at' => gmdate('Y-m-d H:i:s', $now - 86400 * ($i + 1)), 'ends_at' => gmdate('Y-m-d H:i:s', $now + 86400), 'is_active' => 1, 'created_at' => gmdate('Y-m-d H:i:s'), 'updated_at' => gmdate('Y-m-d H:i:s')]);

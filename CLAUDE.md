@@ -38,7 +38,7 @@ Website company profile Jember Mart + portal pengajuan vendor + panel admin.
 Menu **Aktivitas Admin** dan **Akun Admin** hanya untuk Super Admin. Pembatasan harus ada di route (filter) **dan** di tampilan/menu, bukan hanya menyembunyikan tombol.
 
 ## Alur pengajuan vendor 4 tahap
-Dibuka dari `/kemitraan-umkm` (daftar UMKM mitra, mulai pengajuan, cek status). `/pengajuan-vendor` dialihkan ke sana; tahap form tetap di `/pengajuan-vendor/tahap/N`. Panduan di `/layanan` hanya preview:
+**Sedang disembunyikan dari website** (`VendorPortal::$open = false`; `vendorportal.open = true` di `.env` memunculkannya lagi). Saat dibuka, mulainya dari `/kemitraan-umkm` (daftar UMKM mitra, mulai pengajuan, cek status). `/pengajuan-vendor` dialihkan ke sana; tahap form tetap di `/pengajuan-vendor/tahap/N`. Panduan di `/layanan` hanya preview:
 1. **Identitas Perusahaan**
 2. **Informasi Produk**
 3. **Kelengkapan Dokumen** (unggahan tervalidasi)

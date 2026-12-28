@@ -203,6 +203,7 @@ final class SecurityAuditTest extends CIUnitTestCase
 
     public function testVendorLimitsCountOneIpv6NetworkAsOneVisitor(): void
     {
+        config(\Config\VendorPortal::class)->open = true;
         config(VendorPortal::class)->draftsPerHour = 2;
         // A started draft opens step 1; a refused one returns to the form with a notice.
         $start = function (string $address): bool {

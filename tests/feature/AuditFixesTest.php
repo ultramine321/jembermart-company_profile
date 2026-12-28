@@ -104,6 +104,7 @@ final class AuditFixesTest extends CIUnitTestCase
 
     public function testStartingDraftsIsLimitedAndBotsAreIgnored(): void
     {
+        config(\Config\VendorPortal::class)->open = true;
         $start = function (array $data = []) {
             $_SESSION = [];
             $token = [csrf_token() => csrf_hash()];

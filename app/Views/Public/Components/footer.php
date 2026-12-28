@@ -39,7 +39,7 @@ $logo = jm_media_url('logo', $profile['logo_key'] ?? null);
                 <?php endif ?>
             </ul>
         </div>
-        <div><h2>Bantuan</h2><ul><li><a href="<?= esc(url_to('public.services') . '#form-pengajuan', 'attr') ?>">Panduan pengajuan</a></li><li><a href="<?= esc(url_to('public.vendor') . '#cek-status', 'attr') ?>">Cek status pengajuan</a></li><li><a href="<?= esc(url_to('public.about') . '#kontak', 'attr') ?>">Kontak</a></li><li><a href="<?= esc(url_to('public.privacy'), 'attr') ?>">Kebijakan Privasi</a></li></ul></div>
+        <div><h2>Bantuan</h2><ul><?php if (config(\Config\VendorPortal::class)->open): ?><li><a href="<?= esc(url_to('public.services') . '#form-pengajuan', 'attr') ?>">Panduan pengajuan</a></li><li><a href="<?= esc(url_to('public.vendor') . '#cek-status', 'attr') ?>">Cek status pengajuan</a></li><?php endif ?><li><a href="<?= esc(url_to('public.about') . '#kontak', 'attr') ?>">Kontak</a></li><li><a href="<?= esc(url_to('public.privacy'), 'attr') ?>">Kebijakan Privasi</a></li></ul></div>
     </div>
     <div class="footer-bottom"><div class="jm-container">&copy; <?= esc(service('siteTimezone')->now()->format('Y')) ?> <?= esc($company) ?></div></div>
 </footer>

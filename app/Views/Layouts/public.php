@@ -2,13 +2,14 @@
 $company = $profile['display_name'] ?? 'Jember Mart';
 $favicon = jm_media_url('logo', $profile['logo_key'] ?? null) ?? base_url('assets/images/jember-mart-icon.png');
 $isIndexable = in_array($activePage, ['home', 'promos', 'about', 'services', 'vendor', 'privacy'], true) && empty($isHomepagePreview);
+$vendorOpen = config(\Config\VendorPortal::class)->open;
 $description = jm_meta_text($metaDescription ?? match ($activePage) {
     'promos' => 'Promo ' . $company . ' yang sedang berlangsung, lengkap dengan periode dan rinciannya.',
-    'services' => 'Layanan ' . $company . ' dan panduan empat tahap pengajuan vendor.',
-    'vendor' => 'UMKM yang sudah bekerja sama dengan ' . $company . ', pendaftaran mitra baru, dan cek status pengajuan.',
+    'services' => 'Layanan ' . $company . ($vendorOpen ? ' dan panduan empat tahap pengajuan vendor.' : ' untuk kebutuhan belanja Anda.'),
+    'vendor' => 'UMKM yang sudah bekerja sama dengan ' . $company . ($vendorOpen ? ', pendaftaran mitra baru, dan cek status pengajuan.' : '.'),
     'about' => 'Profil, lokasi cabang, dan kontak ' . $company . '.',
     'privacy' => 'Data yang diterima website ' . $company . ' dan cara data itu digunakan.',
-    default => trim($profile['description'] ?? '') ?: 'Kategori produk, promo, lokasi, dan pengajuan vendor ' . $company . '.',
+    default => trim($profile['description'] ?? '') ?: 'Kategori produk, promo, dan lokasi ' . $company . '.',
 });
 $shareImage = $metaImage ?? jm_media_url('logo', $profile['logo_key'] ?? null) ?? base_url('assets/images/ritel-ilustrasi.webp');
 ?>
@@ -41,7 +42,7 @@ $shareImage = $metaImage ?? jm_media_url('logo', $profile['logo_key'] ?? null) ?
     <?php if ($activePage === 'home'): ?><link rel="stylesheet" href="<?= esc(base_url('assets/css/product-cards.css?v=' . filemtime(FCPATH . 'assets/css/product-cards.css')), 'attr') ?>"><link rel="stylesheet" href="<?= esc(base_url('assets/css/promo-products.css?v=' . filemtime(FCPATH . 'assets/css/promo-products.css')), 'attr') ?>"><?php if (empty($isHomepagePreview)): ?><script src="<?= esc(base_url('assets/js/product-cards.js?v=' . filemtime(FCPATH . 'assets/js/product-cards.js')), 'attr') ?>" defer></script><?php endif ?><?php endif ?>
     <?php if ($activePage === 'promos'): ?><link rel="stylesheet" href="<?= esc(base_url('assets/css/active-promos.css?v=' . filemtime(FCPATH . 'assets/css/active-promos.css')), 'attr') ?>"><script src="<?= esc(base_url('assets/js/active-promos.js?v=' . filemtime(FCPATH . 'assets/js/active-promos.js')), 'attr') ?>" defer></script><link rel="stylesheet" href="<?= esc(base_url('assets/css/promo-products.css?v=' . filemtime(FCPATH . 'assets/css/promo-products.css')), 'attr') ?>"><script src="<?= esc(base_url('assets/js/promo-filter.js?v=' . filemtime(FCPATH . 'assets/js/promo-filter.js')), 'attr') ?>" defer></script><?php endif ?>
     <?php if (empty($isHomepagePreview)): ?><script src="<?= esc(base_url('assets/js/public.js?v=' . filemtime(FCPATH . 'assets/js/public.js')), 'attr') ?>" defer></script><?php endif ?>
-    <?php if ($activePage === 'services' && empty($isHomepagePreview)): ?><script src="<?= esc(base_url('assets/js/vendor-guide.js?v=' . filemtime(FCPATH . 'assets/js/vendor-guide.js')), 'attr') ?>" defer></script><?php endif ?>
+    <?php if ($activePage === 'services' && $vendorOpen && empty($isHomepagePreview)): ?><script src="<?= esc(base_url('assets/js/vendor-guide.js?v=' . filemtime(FCPATH . 'assets/js/vendor-guide.js')), 'attr') ?>" defer></script><?php endif ?>
     <?php if ($activePage === 'services'): ?><link rel="stylesheet" href="<?= esc(base_url('assets/css/services-list.css?v=' . filemtime(FCPATH . 'assets/css/services-list.css')), 'attr') ?>"><?php if (empty($isHomepagePreview)): ?><script src="<?= esc(base_url('assets/js/services-list.js?v=' . filemtime(FCPATH . 'assets/js/services-list.js')), 'attr') ?>" defer></script><?php endif ?><?php endif ?>
     <?php if (in_array($activePage, ['vendor', 'status', 'services', 'receipt'], true)): ?>
         <link rel="stylesheet" href="<?= esc(base_url('assets/css/vendor.css?v=' . filemtime(FCPATH . 'assets/css/vendor.css')), 'attr') ?>">

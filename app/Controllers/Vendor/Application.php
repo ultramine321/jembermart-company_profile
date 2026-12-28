@@ -22,6 +22,7 @@ class Application extends BaseController
 {
     private const DRAFT = 'vendor_application_draft';
     private const RECEIPT = 'vendor_application_receipt';
+    private const CLOSED = 'Pengajuan vendor belum dibuka.';
     private const TOO_MANY = 'Terlalu banyak permintaan dari jaringan ini. Data yang sudah tersimpan tetap aman. Coba lagi dalam beberapa menit.';
 
     protected $helpers = ['url', 'form', 'public_site'];
@@ -51,6 +52,11 @@ class Application extends BaseController
     public function start(): ResponseInterface
     {
         if ($this->draft() === null) {
+            if (! $this->portal->open) {
+                session()->setFlashdata('vendor_notice', self::CLOSED);
+
+                return $this->goTo(url_to('public.vendor'));
+            }
             if ($this->isBot()) {
                 return $this->goTo(url_to('public.vendor'));
             }
@@ -450,7 +456,7 @@ class Application extends BaseController
 
     private function missingDraft(): ResponseInterface
     {
-        session()->setFlashdata('vendor_notice', 'Draf tidak tersedia atau sudah kedaluwarsa. Mulai atau buka kembali pengajuan dari halaman ini.');
+        session()->setFlashdata('vendor_notice', ! $this->portal->open ? self::CLOSED : 'Draf tidak tersedia atau sudah kedaluwarsa. Mulai atau buka kembali pengajuan dari halaman ini.');
 
         return $this->goTo(url_to('public.vendor'));
     }

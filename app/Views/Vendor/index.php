@@ -4,11 +4,13 @@
 <section class="blend-hero partner-hero" aria-labelledby="partner-heading">
     <div class="hero-copy">
         <h1 id="partner-heading">Kemitraan UMKM</h1>
-        <p class="hero-lead">Kenali UMKM yang sudah bekerja sama dengan <?= esc($company) ?>, atau ajukan produk Anda untuk menjadi mitra berikutnya.</p>
+        <p class="hero-lead">Kenali UMKM yang sudah bekerja sama dengan <?= esc($company) ?><?= $portal->open ? ', atau ajukan produk Anda untuk menjadi mitra berikutnya' : '' ?>.</p>
+        <?php if ($portal->open): ?>
         <div class="button-row">
             <a class="btn jm-btn jm-btn-primary" href="#daftar-mitra"><?= $hasDraft ? 'Lanjutkan draf' : 'Daftar jadi mitra' ?></a>
             <a class="btn jm-btn jm-btn-secondary" href="#cek-status">Cek status pengajuan</a>
         </div>
+        <?php endif ?>
     </div>
 </section>
 
@@ -40,6 +42,7 @@
     </div>
 </section>
 
+<?php if ($portal->open): ?>
 <section class="jm-section section-soft" id="daftar-mitra" aria-labelledby="partner-apply-heading">
     <div class="jm-container">
         <h2 id="partner-apply-heading" class="section-title">Daftar Jadi Mitra</h2>
@@ -84,4 +87,5 @@
         <?= $this->include('Vendor/Components/lookup') ?>
     </div>
 </section>
+<?php endif ?>
 <?= $this->endSection() ?>

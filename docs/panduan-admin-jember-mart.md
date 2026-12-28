@@ -935,7 +935,7 @@ Super Admin dan Editor Konten.
 
 ## Kemitraan UMKM
 
-Mengatur daftar UMKM yang sudah bekerja sama. Daftarnya tampil di bagian atas halaman **Kemitraan UMKM** di website. Halaman itu juga memuat pendaftaran mitra baru dan cek status pengajuan.
+Mengatur daftar UMKM yang sudah bekerja sama. Daftarnya tampil di bagian atas halaman **Kemitraan UMKM** di website. Pendaftaran mitra baru dan cek status pengajuan sedang disembunyikan dari website.
 
 | Kolom | Wajib? | Penjelasan dan contoh |
 |---|---|---|
