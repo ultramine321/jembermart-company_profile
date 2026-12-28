@@ -25,7 +25,7 @@ final class RequestSafetyTest extends CIUnitTestCase
 
     public function testPrivatePathsAndResponseHeaders(): void
     {
-        foreach (['/admin/login', '/cek-status', '/pengajuan-vendor/tahap/1', '/pengajuan-berhasil'] as $path) {
+        foreach (['/admin/login', '/cek-status', '/admin/kemitraan-umkm', '/pengajuan-vendor/tahap/1', '/pengajuan-berhasil'] as $path) {
             $request = new \CodeIgniter\HTTP\IncomingRequest(new \Config\App(), new \CodeIgniter\HTTP\URI('http://example.com' . $path), null, new \CodeIgniter\HTTP\UserAgent());
             $this->assertTrue(RequestSafety::privatePath($request));
             $response = RequestSafety::protect($request, service('response', null, false));

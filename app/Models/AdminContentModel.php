@@ -19,7 +19,16 @@ class AdminContentModel extends Model
     /** A promo item has no name of its own, so it is read together with its catalog product. */
     private function source(string $resource): BaseBuilder
     {
-        $table = self::definition($resource)['table'];
+        $definition = self::definition($resource);
+        $table = $definition['table'];
+        if ($resource === 'homepage') {
+            // Settings and partners share this table but have their own pages and permissions.
+            return $this->db->table($table)->whereNotIn('section_key', [\Config\TitleAnimation::SECTION, \App\Services\SiteTimezone::SECTION,
+                \Config\SectionTitles::SECTION, PublicContentModel::PARTNER_SECTION]);
+        }
+        if (isset($definition['section'])) {
+            return $this->db->table($table)->where('section_key', $definition['section']);
+        }
         if ($resource !== 'produk-promo') {
             return $this->db->table($table);
         }
@@ -29,12 +38,7 @@ class AdminContentModel extends Model
 
     public function record(string $resource, int $id): ?array
     {
-        $query = $this->source($resource)->where('id', $id);
-        if ($resource === 'homepage') {
-            $query->whereNotIn('section_key', [\Config\TitleAnimation::SECTION, \App\Services\SiteTimezone::SECTION, \Config\SectionTitles::SECTION]);
-        }
-
-        return $query->get()->getRowArray();
+        return $this->source($resource)->where('id', $id)->get()->getRowArray();
     }
 
     /** @param list<int> $ids */
@@ -43,22 +47,14 @@ class AdminContentModel extends Model
         if ($ids === []) {
             return [];
         }
-        $query = $this->source($resource)->whereIn('id', $ids);
-        if ($resource === 'homepage') {
-            $query->whereNotIn('section_key', [\Config\TitleAnimation::SECTION, \App\Services\SiteTimezone::SECTION, \Config\SectionTitles::SECTION]);
-        }
 
-        return $query->orderBy('id', 'DESC')->get()->getResultArray();
+        return $this->source($resource)->whereIn('id', $ids)->orderBy('id', 'DESC')->get()->getResultArray();
     }
 
     public function listing(string $resource, string $search, string $active, int $page, int $category = 0): array
     {
         $definition = self::definition($resource);
         $query = $this->source($resource);
-        if ($resource === 'homepage') {
-            // Settings share this table but have their own pages and permissions.
-            $query->whereNotIn('section_key', [\Config\TitleAnimation::SECTION, \App\Services\SiteTimezone::SECTION, \Config\SectionTitles::SECTION]);
-        }
         if ($search !== '') {
             $query->like($definition['name'], $search);
         }
@@ -71,7 +67,7 @@ class AdminContentModel extends Model
         $total = $query->countAllResults(false);
         $page = min(max(1, $page), max(1, (int) ceil($total / 15)));
 
-        if (in_array($resource, ['cabang', 'banner-promo', 'produk-promo'], true)) {
+        if (in_array($resource, ['cabang', 'banner-promo', 'produk-promo', 'kemitraan-umkm'], true)) {
             $query->orderBy('display_order')->orderBy('id');
         } else {
             $query->orderBy('id', 'DESC');

@@ -136,7 +136,7 @@ def vendor_journey():
         controls = re.findall(rb'<(?:input|select|textarea)\b[^>]*>', body)
         assert controls and all(b' disabled' in control and b' name=' not in control for control in controls)
     assert database_row('SELECT COUNT(*) n FROM db_vendor_applications')['n'] == initial_count
-    assert request('pengajuan-vendor/tahap/1', opener=vendor)[3].endswith('/pengajuan-vendor')
+    assert request('pengajuan-vendor/tahap/1', opener=vendor)[3].endswith('/kemitraan-umkm')
     status, body, _, _ = post('pengajuan-vendor/mulai', form('pengajuan-vendor', vendor), opener=vendor)
     assert status == 200
     draft = hidden(body, 'draft_id')

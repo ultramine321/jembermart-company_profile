@@ -2,6 +2,7 @@
 
 namespace Config;
 
+use App\Models\PublicContentModel;
 use CodeIgniter\Config\BaseConfig;
 
 class AdminContent extends BaseConfig
@@ -13,6 +14,7 @@ class AdminContent extends BaseConfig
             $resource === 'kategori' => [800, 800, 'Disarankan gambar persegi 1000 × 1000 piksel'],
             $resource === 'produk' => [1000, 1000, 'Disarankan gambar persegi 1200 × 1200 piksel'],
             $resource === 'homepage' && $section === 'strength' => [800, 800, 'Disarankan gambar persegi 1000 × 1000 piksel'],
+            $resource === 'kemitraan-umkm' => [300, 300, 'Disarankan logo persegi 600 × 600 piksel'],
             $resource === 'layanan' => [1000, 720, 'Disarankan 1280 × 960 piksel'],
             default => [1280, 720, 'Disarankan Full HD 1920 × 1080 piksel'],
         };
@@ -122,6 +124,14 @@ class AdminContent extends BaseConfig
             'image_key' => ['Gambar layanan', 'image', ''],
             'display_order' => ['Urutan tampilan', 'number', 'required|integer|greater_than_equal_to[0]|less_than_equal_to[99999]'],
             'is_active' => ['Aktif', 'checkbox', 'required|in_list[0,1]'],
+        ]],
+        // Partners share the homepage_contents table under their own section, so no extra table is needed.
+        'kemitraan-umkm' => ['table' => 'homepage_contents', 'section' => PublicContentModel::PARTNER_SECTION, 'label' => 'Mitra UMKM', 'name' => 'title', 'fields' => [
+            'title' => ['Nama UMKM', 'text', 'required|max_length[180]'],
+            'body' => ['Produk yang dijual', 'text', 'permit_empty|max_length[300]'],
+            'image_key' => ['Logo atau foto produk', 'image', ''],
+            'display_order' => ['Urutan tampilan', 'number', 'required|integer|greater_than_equal_to[0]|less_than_equal_to[99999]'],
+            'is_active' => ['Tampilkan di website', 'checkbox', 'required|in_list[0,1]'],
         ]],
         'cabang' => ['table' => 'company_branches', 'label' => 'Lokasi Cabang', 'name' => 'name', 'fields' => [
             'name' => ['Nama cabang', 'text', 'required|max_length[180]'],

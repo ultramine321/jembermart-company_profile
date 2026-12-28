@@ -8,7 +8,7 @@
         <p class="hero-lead preserve-lines"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'body') ?>><?= esc($hero['body'] ?? 'Jelajahi layanan yang tersedia dan informasi kemitraan untuk calon vendor.') ?></p>
         <div class="button-row">
             <a class="btn jm-btn jm-btn-primary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta_label') ?> href="<?= esc(jm_cta_url($hero['cta_url'] ?? null) ?? '#daftar-layanan', 'attr') ?>"><?= esc(trim($hero['cta_label'] ?? '') ?: 'Lihat layanan') ?></a>
-            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Ajukan Produk') ?></a>
+            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Kemitraan UMKM') ?></a>
         </div>
     </div>
     <figure class="blend-media services-media"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'image_key') ?>>

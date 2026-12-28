@@ -113,7 +113,9 @@ $routes->group('', ['namespace' => 'App\Controllers\Vendor'], static function (R
     // Old form submissions remain valid, and continue on the actual vendor portal.
     $routes->post('layanan/pengajuan/tahap/(:num)', 'Application::saveStep/$1');
     $routes->post('layanan/pengajuan/kirim', 'Application::submit', ['as' => 'services.vendor.submit']);
-    $routes->get('pengajuan-vendor', 'Application::index', ['as' => 'public.vendor']);
+    $routes->get('kemitraan-umkm', 'Application::index', ['as' => 'public.vendor']);
+    // Saved links and banner buttons may still use the old address.
+    $routes->addRedirect('pengajuan-vendor', 'public.vendor');
     $routes->post('pengajuan-vendor/mulai', 'Application::start', ['as' => 'vendor.start']);
     $routes->get('pengajuan-vendor/tahap/(:num)', 'Application::step/$1', ['as' => 'vendor.step']);
     $routes->post('pengajuan-vendor/tahap/(:num)', 'Application::saveStep/$1');

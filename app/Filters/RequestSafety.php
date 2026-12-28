@@ -27,13 +27,13 @@ class RequestSafety implements FilterInterface
         }
         $path = trim($request->getUri()->getPath(), '/');
 
-        return preg_match('~(?:\A|/)(?:admin|pengajuan-vendor|pengajuan-berhasil|cek-status|layanan)(?:/|\z)~', $path) === 1;
+        return preg_match('~(?:\A|/)(?:admin|kemitraan-umkm|pengajuan-vendor|pengajuan-berhasil|cek-status|layanan)(?:/|\z)~', $path) === 1;
     }
 
     /** Landing pages without personal data. These may appear in search results. */
     public static function searchablePath(IncomingRequest $request): bool
     {
-        return preg_match('~(?:\A|/)(?<!admin/)(?:layanan|pengajuan-vendor)\z~', trim($request->getUri()->getPath(), '/')) === 1;
+        return preg_match('~(?:\A|/)(?<!admin/)(?:layanan|kemitraan-umkm)\z~', trim($request->getUri()->getPath(), '/')) === 1;
     }
 
     /** Hostinger's free preview address. Search engines should only list the official domain. */

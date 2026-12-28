@@ -115,7 +115,7 @@ class AdminContent extends AdminWrite
                 $data['cta2_label'] = $data['cta2_url'] = '';
             }
             if (($data['cta2_label'] === '') !== ($data['cta2_url'] === '') || ($data['cta2_url'] !== '' && jm_cta_url($data['cta2_url']) === null)) {
-                $errors['cta2_url'] = 'Isi teks dan tujuan tombol kedua bersama-sama. Gunakan path lokal, contoh /pengajuan-vendor.';
+                $errors['cta2_url'] = 'Isi teks dan tujuan tombol kedua bersama-sama. Gunakan path lokal, contoh /kemitraan-umkm.';
             }
         }
         if (isset($data['slug'])) {
@@ -274,6 +274,9 @@ class AdminContent extends AdminWrite
             $now = gmdate('Y-m-d H:i:s');
             $query = $this->db->table($definition['table']);
             if ($old === null) {
+                if (isset($definition['section'])) {
+                    $data += ['section_key' => $definition['section'], 'item_key' => bin2hex(random_bytes(8))];
+                }
                 if (! $query->insert($data + ['created_at' => $now, 'updated_at' => $now])) {
                     throw new RuntimeException('Konten gagal ditambahkan.');
                 }

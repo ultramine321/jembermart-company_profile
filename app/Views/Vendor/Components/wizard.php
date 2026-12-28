@@ -44,7 +44,7 @@ $next = [1 => 'Lanjut ke produk', 2 => 'Lanjut ke dokumen', 3 => 'Lanjut ke revi
 
     <div class="vendor-actions">
         <?php if ($step === 1 && $activePage !== 'services'): ?>
-            <a class="btn jm-btn jm-btn-secondary" href="<?= esc(url_to('public.vendor'), 'attr') ?>">Panduan pengajuan</a>
+            <a class="btn jm-btn jm-btn-secondary" href="<?= esc(url_to('public.vendor') . '#daftar-mitra', 'attr') ?>">Panduan pengajuan</a>
         <?php elseif ($step === 4): ?>
             <a class="btn jm-btn jm-btn-secondary" href="<?= esc($previousStepUrl, 'attr') ?>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali</a>
         <?php elseif ($step > 1): ?>

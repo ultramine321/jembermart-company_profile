@@ -84,7 +84,7 @@ class Filters extends BaseFilters
         'after' => [
             // 'honeypot',
             // 'secureheaders',
-            'toolbar' => ['except' => ['pengajuan-vendor', 'pengajuan-vendor/*', 'pengajuan-berhasil', 'cek-status', 'cek-status/*', 'layanan', 'layanan/*', 'admin', 'admin/*']],
+            'toolbar' => ['except' => ['kemitraan-umkm', 'pengajuan-vendor', 'pengajuan-vendor/*', 'pengajuan-berhasil', 'cek-status', 'cek-status/*', 'layanan', 'layanan/*', 'admin', 'admin/*']],
         ],
     ];
 

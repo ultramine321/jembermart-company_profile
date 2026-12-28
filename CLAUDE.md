@@ -15,7 +15,7 @@ Website company profile Jember Mart + portal pengajuan vendor + panel admin.
 | Path | Isi |
 |---|---|
 | `app/Config/Routes.php` | Semua route publik, vendor, dan admin (filter `adminAuth:<izin>`) |
-| `app/Config/AdminContent.php` | Daftar resource CMS (homepage, kategori, produk, promo, carousel, latar produk, tentang, cabang, layanan) |
+| `app/Config/AdminContent.php` | Daftar resource CMS (homepage, kategori, produk, promo, carousel, latar produk, tentang, cabang, layanan, mitra UMKM) |
 | `app/Controllers/PublicSite/` | `Website` (Beranda, Promo, Tentang), `Media` |
 | `app/Controllers/Vendor/` | `Application` (Layanan + pengajuan 4 tahap), `Tracking` (Cek Status + revisi) |
 | `app/Controllers/Admin/` | Login, Dashboard, Content, HomepagePreview, Vendors, VendorManagement, Accounts, Activity |
@@ -38,7 +38,7 @@ Website company profile Jember Mart + portal pengajuan vendor + panel admin.
 Menu **Aktivitas Admin** dan **Akun Admin** hanya untuk Super Admin. Pembatasan harus ada di route (filter) **dan** di tampilan/menu, bukan hanya menyembunyikan tombol.
 
 ## Alur pengajuan vendor 4 tahap
-Route publik `/pengajuan-vendor` (form sebenarnya; panduan di `/layanan` hanya preview):
+Dibuka dari `/kemitraan-umkm` (daftar UMKM mitra, mulai pengajuan, cek status). `/pengajuan-vendor` dialihkan ke sana; tahap form tetap di `/pengajuan-vendor/tahap/N`. Panduan di `/layanan` hanya preview:
 1. **Identitas Perusahaan**
 2. **Informasi Produk**
 3. **Kelengkapan Dokumen** (unggahan tervalidasi)

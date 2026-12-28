@@ -37,9 +37,14 @@ class Application extends BaseController
 
     public function index(): ResponseInterface
     {
-        return $this->render('index', 'Pengajuan Vendor', [
+        $receipt = $this->receipt();
+
+        return $this->render('index', 'Kemitraan UMKM', [
+            'partners' => model(PublicContentModel::class)->partners(),
+            'error' => null,
+            'inputs' => ['registration_number' => $receipt['registration_number'] ?? '', 'email' => ''],
             'hasDraft' => $this->draft() !== null,
-            'hasReceipt' => $this->receipt() !== null,
+            'hasReceipt' => $receipt !== null,
         ]);
     }
 

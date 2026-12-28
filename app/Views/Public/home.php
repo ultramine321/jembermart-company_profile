@@ -12,7 +12,7 @@ $home = url_to('public.home');
         <p class="hero-lead preserve-lines"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'body') ?>><?= esc($hero['body'] ?? 'Jelajahi kategori produk, lihat promo aktif, dan pelajari cara mengajukan kerja sama.') ?></p>
         <div class="button-row">
             <a class="btn jm-btn jm-btn-primary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta_label') ?> href="<?= esc(jm_cta_url($hero['cta_url'] ?? null) ?? url_to('public.services'), 'attr') ?>"><?= esc(trim($hero['cta_label'] ?? '') ?: 'Lihat layanan') ?></a>
-            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Ajukan Produk') ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Kemitraan UMKM') ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
     </div>
     <figure class="blend-media"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'image_key') ?>>

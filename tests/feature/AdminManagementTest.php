@@ -88,7 +88,7 @@ final class AdminManagementTest extends CIUnitTestCase
             }
             $result = $this->auth($this->super)->get($path . '/tambah');
             $result->assertStatus($resource === 'tentang' ? 303 : 200);
-            $row = $this->db->table($definition['table'])->get()->getRowArray();
+            $row = $this->db->table($definition['table'])->where(isset($definition['section']) ? ['section_key' => $definition['section']] : [])->get()->getRowArray();
             if ($row !== null) {
                 $this->auth($this->super)->get($path . '/edit/' . $row['id'])->assertStatus(200);
                 if ($resource !== 'tentang') {

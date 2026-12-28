@@ -11,6 +11,7 @@ if ($canEditContent) {
         'admin/promo' => ['Kelola Promo', 'bi-percent'],
         'admin/tentang' => ['Halaman Tentang', 'bi-info-circle'],
         'admin/layanan' => ['Halaman Layanan', 'bi-tools'],
+        'admin/kemitraan-umkm' => ['Kemitraan UMKM', 'bi-people'],
         'admin/animasi-judul' => ['Animasi Judul', 'bi-magic'],
     ];
 }

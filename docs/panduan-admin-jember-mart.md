@@ -37,6 +37,7 @@ Ada tiga peran. Menu yang muncul di kiri menyesuaikan peran akun kamu.
 | Kelola Promo (semua tab) | Ya | Ya | Tidak |
 | Halaman Tentang | Ya | Ya | Tidak |
 | Halaman Layanan | Ya | Ya | Tidak |
+| Kemitraan UMKM | Ya | Ya | Tidak |
 | Animasi Judul | Ya | Ya | Tidak |
 | Pengajuan Vendor | Semua fitur | Tidak | Baca, setujui, tolak |
 | Pesan Masuk | Ya | Tidak | Tidak |
@@ -229,8 +230,8 @@ Halaman **Beranda**, bagian paling atas: judul (1), deskripsi (2), tombol pertam
 | 2 | Deskripsi | Opsional | Satu atau dua kalimat pendek. Contoh: "Lihat promo minggu ini dan temukan cabang terdekat." |
 | 3 | Teks tombol | Opsional | Maksimal 100 huruf. Contoh: "Lihat promo". |
 | 4 | Tujuan tombol | Opsional | Halaman yang dibuka. Contoh: `/promo`. Isi bersama Teks tombol. |
-| 5 | Teks tombol kedua | Opsional | Tombol bergaris di samping tombol pertama. Contoh: "Ajukan Produk". |
-| 6 | Tujuan tombol kedua | Opsional | Contoh: `/pengajuan-vendor`. Isi bersama Teks tombol kedua. Kalau dua-duanya kosong, tombol bawaan **Ajukan Produk** ke halaman pengajuan vendor yang dipakai. |
+| 5 | Teks tombol kedua | Opsional | Tombol bergaris di samping tombol pertama. Contoh: "Kemitraan UMKM". |
+| 6 | Tujuan tombol kedua | Opsional | Contoh: `/kemitraan-umkm`. Isi bersama Teks tombol kedua. Kalau dua-duanya kosong, tombol bawaan **Kemitraan UMKM** yang dipakai. |
 | 7 | Gambar | Opsional | Minimal 1280 × 720, disarankan 1920 × 1080. Kalau kosong, ilustrasi bawaan dipakai. |
 | 8 | Urutan tampilan | Wajib | Biarkan apa adanya karena hero cuma satu. |
 | 9 | Aktif | Opsional | Kalau nggak dicentang, website memakai judul dan teks bawaan. |
@@ -931,6 +932,21 @@ Super Admin dan Editor Konten.
 - Pratinjau di menu ini menampilkan data yang **sudah disimpan**, jadi simpan dulu untuk melihat hasilnya.
 - Judul "Layanan yang Tersedia" dan judul lain di halaman ini diubah lewat **Kelola Homepage, Judul Bagian**.
 - Tulis layanan yang benar-benar tersedia, lengkap dengan cara menghubunginya.
+
+## Kemitraan UMKM
+
+Mengatur daftar UMKM yang sudah bekerja sama. Daftarnya tampil di bagian atas halaman **Kemitraan UMKM** di website. Halaman itu juga memuat pendaftaran mitra baru dan cek status pengajuan.
+
+| Kolom | Wajib? | Penjelasan dan contoh |
+|---|---|---|
+| Nama UMKM | Wajib | Maksimal 180 huruf. Tulis nama usaha yang sebenarnya. |
+| Produk yang dijual | Opsional | Maksimal 300 huruf, pisahkan dengan koma. Contoh: "Keripik singkong, sambal botol". |
+| Logo atau foto produk | Opsional | Minimal 300 × 300, disarankan persegi 600 × 600. Kalau kosong, huruf awal nama UMKM yang tampil. |
+| Urutan tampilan | Wajib | Angka kecil tampil lebih dulu. |
+| Tampilkan di website | Opsional | Centang supaya tampil. |
+
+- Masukkan hanya UMKM yang benar-benar bekerja sama dan setuju namanya ditampilkan.
+- Pengajuan vendor yang disetujui tidak otomatis masuk ke daftar ini. Tambahkan sendiri lewat **Tambah Mitra UMKM**.
 
 ## Animasi Judul
 

@@ -92,7 +92,7 @@ final class SectionTitlesTest extends CIUnitTestCase
         $this->assertArrayNotHasKey('cta2_url', $errors);
         $this->assertSame('', $data['cta2_label']);
 
-        $this->assertStringContainsString('/pengajuan-vendor">Ajukan Produk', $this->get('/')->getBody());
+        $this->assertStringContainsString('/kemitraan-umkm">Kemitraan UMKM', $this->get('/')->getBody());
         $this->db->table('homepage_contents')->where('section_key', 'hero')->update(['cta2_label' => 'Lihat <Promo>', 'cta2_url' => '/promo']);
         $html = $this->get('/')->getBody();
         $this->assertStringContainsString('/promo">Lihat &lt;Promo&gt;', $html);

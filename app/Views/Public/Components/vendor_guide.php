@@ -55,7 +55,7 @@ $guideLink = static fn (int $number): string => url_to('public.services') . '?ta
             <h4 class="vendor-section-title">Periksa ringkasan pengajuan</h4>
             <ul class="guide-review-list"><li>Identitas perusahaan dan kontak penanggung jawab.</li><li>Daftar produk atau layanan, harga, kapasitas pasokan, dan foto.</li><li>Dokumen persyaratan yang telah dilampirkan.</li></ul>
             <fieldset class="vendor-group" disabled><label class="guide-consent"><input type="checkbox" disabled> Pernyataan bahwa data pengajuan sudah benar.</label><button class="btn jm-btn jm-btn-primary" type="button" disabled>Kirim pengajuan (contoh)</button></fieldset>
-            <p class="vendor-hint">Setelah pengajuan sebenarnya berhasil dikirim, Anda mendapatkan nomor registrasi untuk Cek Status.</p>
+            <p class="vendor-hint">Setelah pengajuan sebenarnya berhasil dikirim, Anda mendapatkan nomor registrasi untuk cek status pengajuan.</p>
         <?php endif ?>
     </div>
     <?php endforeach ?>
@@ -63,5 +63,5 @@ $guideLink = static fn (int $number): string => url_to('public.services') . '?ta
         <a class="btn jm-btn jm-btn-secondary" href="<?= esc($guideLink(max(1, $guideStep - 1)), 'attr') ?>" data-guide-step="<?= max(1, $guideStep - 1) ?>" data-guide-previous<?= $guideStep === 1 ? ' hidden' : '' ?>>Tahap sebelumnya</a>
         <a class="btn jm-btn jm-btn-secondary" href="<?= esc($guideLink(min(4, $guideStep + 1)), 'attr') ?>" data-guide-step="<?= min(4, $guideStep + 1) ?>" data-guide-next<?= $guideStep === 4 ? ' hidden' : '' ?>>Tahap berikutnya</a>
     </nav>
-    <div class="guide-start"><p>Siap mengajukan produk? Buka formulir pengajuan yang sebenarnya.</p><a class="btn jm-btn jm-btn-primary" href="<?= esc(url_to('public.vendor'), 'attr') ?>">Ajukan Produk <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="guide-start"><p>Siap mengajukan produk? Buka formulir pengajuan yang sebenarnya.</p><a class="btn jm-btn jm-btn-primary" href="<?= esc(url_to('public.vendor') . '#daftar-mitra', 'attr') ?>">Mulai pengajuan <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
 </div>
