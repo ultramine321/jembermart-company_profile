@@ -6,6 +6,8 @@ use CodeIgniter\Config\BaseConfig;
 
 class VendorPortal extends BaseConfig
 {
+    /** False hides every public invitation to apply as a vendor and refuses new drafts. Set vendorportal.open = true in .env to bring them back. */
+    public bool $open = false;
     /** Seconds without activity before a draft expires. */
     public int $draftLifetime = 7200;
     /** Absolute draft age. Keep below 24 hours: older staged files are pruned. */

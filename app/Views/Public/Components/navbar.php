@@ -4,7 +4,6 @@ $navigation = [
     'promos' => ['public.promos', 'Promo'],
     'about' => ['public.about', 'Tentang Kami'],
     'services' => ['public.services', 'Layanan'],
-    'status' => ['vendor.status', 'Cek Status'],
 ];
 $logo = jm_media_url('logo', $profile['logo_key'] ?? null);
 ?>
@@ -25,7 +24,7 @@ $logo = jm_media_url('logo', $profile['logo_key'] ?? null);
             <?php foreach ($navigation as $key => [$route, $label]): ?>
                 <a class="nav-item-link" href="<?= esc(url_to($route), 'attr') ?>"<?= $activePage === $key ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a>
             <?php endforeach ?>
-            <a class="btn jm-btn jm-btn-primary nav-vendor" href="<?= esc(url_to('public.vendor'), 'attr') ?>"<?= $activePage === 'vendor' ? ' aria-current="page"' : '' ?>>Ajukan Produk</a>
+            <a class="btn jm-btn jm-btn-primary nav-vendor" href="<?= esc(url_to('public.vendor'), 'attr') ?>"<?= in_array($activePage, ['vendor', 'status', 'receipt'], true) ? ' aria-current="page"' : '' ?>>Kemitraan UMKM</a>
         </nav>
     </div>
 </header>

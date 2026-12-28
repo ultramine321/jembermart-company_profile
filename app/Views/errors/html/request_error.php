@@ -25,8 +25,7 @@ $isAdminPage = preg_match('~(?:\A|/)admin(?:/|\z)~', trim(service('request')->ge
             <a href="<?= esc(site_url('promo'), 'attr') ?>">Promo</a>
             <a href="<?= esc(site_url('layanan'), 'attr') ?>">Layanan</a>
             <a href="<?= esc(site_url('tentang'), 'attr') ?>">Tentang Kami</a>
-            <a href="<?= esc(site_url('pengajuan-vendor'), 'attr') ?>">Pengajuan Vendor</a>
-            <a href="<?= esc(site_url('cek-status'), 'attr') ?>">Cek Status</a>
+            <a href="<?= esc(site_url('kemitraan-umkm'), 'attr') ?>">Kemitraan UMKM</a>
         </nav>
     <?php endif ?>
 </main></body>

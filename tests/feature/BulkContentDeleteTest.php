@@ -62,6 +62,7 @@ final class BulkContentDeleteTest extends CIUnitTestCase
             'cabang' => ['company_branches', 'admin/tentang/cabang', fn ($n) => ['name' => $n, 'address' => 'Alamat uji']],
             'kategori' => ['product_categories', 'admin/homepage/kategori', fn ($n) => ['name' => $n, 'slug' => $slug($n)]],
             'produk' => ['products', 'admin/homepage/produk', fn ($n) => ['name' => $n, 'slug' => $slug($n), 'category_id' => $category]],
+            'kemitraan-umkm' => ['homepage_contents', 'admin/kemitraan-umkm', fn ($n) => ['section_key' => 'umkm_partner', 'item_key' => $slug($n), 'title' => $n]],
             'homepage' => ['homepage_contents', 'admin/homepage', fn ($n) => ['section_key' => 'strength', 'item_key' => $slug($n), 'title' => $n]],
         ];
         foreach ($lists as $key => [$table, $path, $row]) {

@@ -62,7 +62,7 @@ final class AdminGuide
         return [
             'hero' => [
                 'purpose' => 'Mengatur judul, deskripsi, gambar, dan tombol utama pada banner pembuka Beranda.',
-                'impact' => 'Mengubah bagian paling atas Beranda. Tombol Ajukan Produk mengikuti pengaturan bawaan website.',
+                'impact' => 'Mengubah bagian paling atas Beranda. Tombol Kemitraan UMKM mengikuti pengaturan bawaan website.',
                 'form' => ['Ubah judul dan deskripsi banner.', 'Jika memakai tombol, isi Teks tombol dan Tujuan tombol bersamaan, misalnya Lihat promo dan /promo.', 'Pilih gambar jika ingin mengganti, periksa pratinjau, lalu klik Simpan perubahan.', 'Buka Beranda untuk memeriksa hasil yang sudah disimpan.'],
                 'notes' => ['Beranda memakai satu hero. Pertahankan urutan yang ada; jika hero dinonaktifkan, judul dan teks bawaan dipakai.', 'Pilih gambar dengan objek utama di kanan agar tidak tertutup teks. Efek gerak judul diatur di Animasi Judul.'],
             ],
@@ -131,6 +131,12 @@ final class AdminGuide
                 'impact' => 'Mengubah bagian Lokasi Cabang pada halaman Tentang Kami.',
                 'form' => ['Isi nama dan alamat lengkap cabang.', 'Jika memakai titik peta, buka Google Maps, klik kanan lokasi toko, lalu salin pasangan angkanya.', 'Buka Lokasi di peta, tempel pasangan angka seperti -8.172357, 113.700302, lalu klik Cek titik di peta.', 'Isi telepon dan jam operasional jika diketahui. Atur urutan dan Tampilkan cabang di website, lalu klik Simpan perubahan.'],
                 'notes' => ['Tempel pasangan angka titik lokasi, bukan tautan Bagikan. Pertahankan tanda minusnya.', 'Titik lokasi boleh kosong; tombol Buka peta memakai alamat cabang. Jika tutup sementara, nonaktifkan cabang.'],
+            ],
+            'kemitraan-umkm' => [
+                'purpose' => 'Mengelola daftar UMKM yang sudah bekerja sama dengan Jember Mart.',
+                'impact' => 'Mengubah daftar UMKM di bagian atas halaman Kemitraan UMKM.',
+                'form' => ['Isi nama UMKM dan produk yang dijualnya.', 'Unggah logo atau foto produk jika tersedia. Tanpa gambar, website menampilkan huruf awal nama UMKM.', 'Atur urutan dan Tampilkan di website, lalu klik Simpan perubahan.', 'Buka halaman Kemitraan UMKM untuk memeriksa hasilnya.'],
+                'notes' => ['Masukkan hanya UMKM yang benar-benar bekerja sama dan sudah setuju nama serta logonya ditampilkan.', 'Pengajuan vendor yang disetujui tidak otomatis masuk ke daftar ini. Tambahkan secara manual.'],
             ],
             'layanan' => [
                 'purpose' => 'Mengelola layanan yang tersedia di toko dan banner pembuka halaman Layanan.',
@@ -253,12 +259,13 @@ final class AdminGuide
     public static function field(string $resource, string $field): ?string
     {
         $specific = [
-            'homepage' => ['title' => 'Judul singkat, maksimal 180 karakter. Contoh: Belanja Harian Jadi Lebih Mudah.', 'body' => 'Opsional. Tulis satu atau dua kalimat untuk menjelaskan bagian ini.', 'section_key' => 'Pilih tempat tampil konten. Keunggulan perusahaan dipakai di Beranda dan Tentang Kami.', 'cta_label' => 'Opsional. Contoh: Lihat promo. Isi bersama Tujuan tombol.', 'cta2_label' => 'Opsional. Contoh: Ajukan Produk. Isi bersama Tujuan tombol kedua.'],
+            'homepage' => ['title' => 'Judul singkat, maksimal 180 karakter. Contoh: Belanja Harian Jadi Lebih Mudah.', 'body' => 'Opsional. Tulis satu atau dua kalimat untuk menjelaskan bagian ini.', 'section_key' => 'Pilih tempat tampil konten. Keunggulan perusahaan dipakai di Beranda dan Tentang Kami.', 'cta_label' => 'Opsional. Contoh: Lihat promo. Isi bersama Tujuan tombol.', 'cta2_label' => 'Opsional. Contoh: Kemitraan UMKM. Isi bersama Tujuan tombol kedua.'],
             'kategori' => ['name' => 'Wajib, maksimal 100 karakter. Contoh: Perawatan Rumah.'],
             'produk' => ['name' => 'Wajib, maksimal 180 karakter. Contoh: Keripik Singkong Asin.', 'category_id' => 'Pilih kategori produk. Kategori harus aktif agar barang tampil di website.', 'description' => 'Opsional. Jelaskan isi, rasa, atau kegunaan produk dalam satu atau dua kalimat.', 'is_featured' => 'Memasukkan barang ke Produk Terbaru di Beranda. Maksimal 8 produk unggulan aktif dari kategori aktif ditampilkan sesuai urutan.'],
             'promo' => ['title' => 'Wajib, maksimal 180 karakter. Contoh: Promo Gajian Akhir Bulan.', 'starts_at' => 'Wajib. Tanggal dan jam mulai mengikuti zona yang tercantum pada formulir.', 'ends_at' => 'Wajib. Waktu berakhir harus setelah waktu mulai; promo berhenti tampil setelah jadwal berakhir.'],
             'tentang' => ['display_name' => 'Wajib, maksimal 120 karakter. Nama ini juga dipakai di navigasi, footer, dan judul Tentang Kami.', 'description' => 'Opsional. Gunakan satu baris kosong untuk memulai paragraf baru.', 'history' => 'Opsional. Tulis sejarah perusahaan sesuai informasi yang benar.', 'vision' => 'Opsional. Tuliskan tujuan jangka panjang perusahaan.', 'mission' => 'Opsional. Awali setiap baris dengan - dan spasi untuk membuat daftar bertitik.', 'values_text' => 'Opsional. Awali baris dengan 1., 2., dan seterusnya untuk membuat daftar bernomor.', 'contact_phone' => 'Opsional, 6–25 karakter. Contoh: 0812-0000-0010. Dipakai pada kontak dan tombol WhatsApp.', 'contact_email' => 'Opsional. Gunakan alamat email kontak yang aktif, misalnya halo@contoh.com.'],
             'cabang' => ['name' => 'Wajib, maksimal 180 karakter. Contoh: Jember Mart Pusat.', 'contact_phone' => 'Opsional, 6–25 karakter: angka, spasi, +, tanda -, atau kurung.'],
+            'kemitraan-umkm' => ['title' => 'Wajib, maksimal 180 karakter. Tulis nama usaha seperti yang dipakai UMKM tersebut.', 'body' => 'Opsional, maksimal 300 karakter. Pisahkan dengan koma. Contoh: Keripik singkong, sambal botol.'],
             'layanan' => ['title' => 'Wajib, maksimal 180 karakter. Contoh: Belanja Lewat WhatsApp.', 'description' => 'Wajib. Jelaskan layanan dan cara menggunakannya. Deskripsi panjang dapat dibuka melalui Baca deskripsi lengkap.', 'icon_name' => 'Opsional. Ikon ditampilkan jika tidak ada gambar layanan.'],
             'pengaturan-carousel' => ['autoplay' => 'Centang untuk memindahkan slide otomatis. Pengunjung tetap dapat memilih slide secara manual.', 'interval_seconds' => 'Isi 3–15 detik. Digunakan jika durasi khusus pada slide dikosongkan.'],
         ];

@@ -10,6 +10,9 @@ class PublicContentModel extends Model
     /** The carousel is for a few big or seasonal promos; the rest belongs in Promo Aktif. */
     public const PROMO_SLIDE_LIMIT = 3;
 
+    /** Partner UMKM are rows of homepage_contents with this section_key. */
+    public const PARTNER_SECTION = 'umkm_partner';
+
     protected $table = 'homepage_contents';
 
     public function homepage(mixed $requested = null): array
@@ -48,6 +51,11 @@ class PublicContentModel extends Model
             ->orderBy('display_order')
             ->orderBy('id')
             ->get()->getResultArray();
+    }
+
+    public function partners(): array
+    {
+        return $this->section(self::PARTNER_SECTION);
     }
 
     /** @return array<string, mixed> page => title animation, words => marked words per page */

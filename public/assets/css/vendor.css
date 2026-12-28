@@ -118,6 +118,24 @@
 .vendor-forget summary { padding: .5rem 0; color: var(--jm-red-dark); font-size: .92rem; font-weight: 650; cursor: pointer; }
 .vendor-forget form { margin-top: .7rem; }
 
+/* Kemitraan UMKM */
+.partner-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.partner-hero .hero-copy h1 { max-width: none; }
+.partner-notice { padding-top: 1.5rem; }
+.partner-notice .vendor-notice { margin: 0; }
+.partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+.partner-item { display: flex; align-items: center; gap: 1rem; min-width: 0; padding-block: 1.1rem; border-top: 1px solid var(--jm-border); }
+.partner-logo { display: grid; flex: 0 0 84px; width: 84px; height: 84px; place-items: center; overflow: hidden; border: 1px solid var(--jm-border); border-radius: 12px; background: #fff; color: var(--jm-red-dark); font-size: 2rem; font-weight: 720; }
+.partner-logo img { width: 100%; height: 100%; object-fit: contain; }
+.partner-item > div { min-width: 0; }
+.partner-item h3 { line-height: 1.3; overflow-wrap: anywhere; }
+.partner-item p { margin-top: .25rem; color: var(--jm-muted); font-size: .94rem; overflow-wrap: anywhere; }
+.partner-status-lead { margin: -.7rem 0 1.2rem; color: var(--jm-muted); }
+.vendor-intro-steps h4 { margin: 0; font-size: 1.12rem; font-weight: 720; line-height: 1.14; letter-spacing: -.03em; }
+#daftar-mitra .vendor-panel { background: #fff; }
+@media (max-width: 960px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .partner-grid { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 600px) {
     .vendor-intro-grid, .vendor-form-grid, .vendor-review-grid { grid-template-columns: minmax(0, 1fr); }
     .vendor-lookup { grid-template-columns: minmax(0, 1fr); }

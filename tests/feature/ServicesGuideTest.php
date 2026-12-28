@@ -19,6 +19,7 @@ final class ServicesGuideTest extends CIUnitTestCase
     {
         parent::setUp();
         helper(['form', 'url', 'public_site']);
+        config(\Config\VendorPortal::class)->open = true;
     }
 
     public function testAllGuideStagesAreReadOnlyAndDoNotCreateApplications(): void

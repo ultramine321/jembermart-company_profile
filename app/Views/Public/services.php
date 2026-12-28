@@ -1,14 +1,14 @@
 <?= $this->extend('Layouts/public') ?>
 <?= $this->section('content') ?>
-<?php $hero += ['section_key' => 'services_hero']; $heroImage = $hero['preview_image_url'] ?? jm_media_url('bagian', $hero['image_key'] ?? null); ?>
+<?php $vendorOpen = config(\Config\VendorPortal::class)->open; $hero += ['section_key' => 'services_hero']; $heroImage = $hero['preview_image_url'] ?? jm_media_url('bagian', $hero['image_key'] ?? null); ?>
 
 <section class="blend-hero services-hero" aria-labelledby="service-heading">
     <div class="hero-copy"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'title') ?>>
         <?= jm_animated_title('h1', $hero['title'] ?? 'Layanan Lengkap untuk Mitra Ritel Anda', $titleAnimations['services'] ?? \Config\TitleAnimation::DEFAULT, $titleAnimations['words']['services'] ?? 'Layanan', 'service-heading') ?>
-        <p class="hero-lead preserve-lines"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'body') ?>><?= esc($hero['body'] ?? 'Jelajahi layanan yang tersedia dan informasi kemitraan untuk calon vendor.') ?></p>
+        <p class="hero-lead preserve-lines"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'body') ?>><?= esc($hero['body'] ?? 'Jelajahi layanan yang tersedia di Jember Mart.') ?></p>
         <div class="button-row">
             <a class="btn jm-btn jm-btn-primary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta_label') ?> href="<?= esc(jm_cta_url($hero['cta_url'] ?? null) ?? '#daftar-layanan', 'attr') ?>"><?= esc(trim($hero['cta_label'] ?? '') ?: 'Lihat layanan') ?></a>
-            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Ajukan Produk') ?></a>
+            <a class="btn jm-btn jm-btn-secondary"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'cta2_label') ?> href="<?= esc(jm_cta_url($hero['cta2_url'] ?? null) ?? url_to('public.vendor'), 'attr') ?>"><?= esc(trim($hero['cta2_label'] ?? '') ?: 'Kemitraan UMKM') ?></a>
         </div>
     </div>
     <figure class="blend-media services-media"<?= jm_preview_edit(! empty($isHomepagePreview), 'homepage', $hero, 'image_key') ?>>
@@ -50,11 +50,16 @@
     <div class="jm-container">
         <a href="#daftar-layanan"><span class="service-shortcut-icon" aria-hidden="true"><i class="bi bi-shop"></i></span><span class="service-shortcut-copy"><strong>Layanan</strong><small>Kenali layanan kami</small></span><i class="bi bi-arrow-down service-shortcut-arrow" aria-hidden="true"></i></a>
         <a href="<?= esc(url_to('public.home') . '#produk', 'attr') ?>"><span class="service-shortcut-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span><span class="service-shortcut-copy"><strong>Produk</strong><small>Jelajahi produk</small></span><i class="bi bi-arrow-up-right service-shortcut-arrow" aria-hidden="true"></i></a>
+        <?php if ($vendorOpen): ?>
         <a href="#form-pengajuan"><span class="service-shortcut-icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span><span class="service-shortcut-copy"><strong>Panduan</strong><small>Tahapan pengajuan</small></span><i class="bi bi-arrow-down service-shortcut-arrow" aria-hidden="true"></i></a>
+        <?php else: ?>
+        <a href="<?= esc(url_to('public.vendor'), 'attr') ?>"><span class="service-shortcut-icon" aria-hidden="true"><i class="bi bi-people"></i></span><span class="service-shortcut-copy"><strong>Kemitraan UMKM</strong><small>Kenali mitra kami</small></span><i class="bi bi-arrow-up-right service-shortcut-arrow" aria-hidden="true"></i></a>
+        <?php endif ?>
         <a href="<?= esc(url_to('public.about') . '#kontak', 'attr') ?>"><span class="service-shortcut-icon" aria-hidden="true"><i class="bi bi-headset"></i></span><span class="service-shortcut-copy"><strong>Bantuan</strong><small>Hubungi kami</small></span><i class="bi bi-arrow-up-right service-shortcut-arrow" aria-hidden="true"></i></a>
     </div>
 </nav>
 
+<?php if ($vendorOpen): ?>
 <section class="jm-section" id="form-pengajuan" aria-labelledby="service-application-heading">
     <div class="jm-container">
         <div class="service-intro"><h2 id="service-application-heading" class="section-title"<?= jm_section_title_attrs(! empty($isHomepagePreview), 'services_apply') ?>><?= esc(jm_section_title('services_apply')) ?></h2></div>
@@ -81,4 +86,5 @@
         </div>
     </div>
 </section>
+<?php endif ?>
 <?= $this->endSection() ?>

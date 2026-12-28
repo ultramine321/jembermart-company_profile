@@ -104,6 +104,7 @@ final class AuditFixesTest extends CIUnitTestCase
 
     public function testStartingDraftsIsLimitedAndBotsAreIgnored(): void
     {
+        config(\Config\VendorPortal::class)->open = true;
         $start = function (array $data = []) {
             $_SESSION = [];
             $token = [csrf_token() => csrf_hash()];
@@ -196,7 +197,7 @@ final class AuditFixesTest extends CIUnitTestCase
 
     public function testPublicPagesAreSearchableAndPrivatePagesAreNot(): void
     {
-        foreach (['/', 'promo', 'tentang', 'layanan', 'pengajuan-vendor', 'kebijakan-privasi'] as $path) {
+        foreach (['/', 'promo', 'tentang', 'layanan', 'kemitraan-umkm', 'kebijakan-privasi'] as $path) {
             Services::resetSingle('response');
             Services::resetSingle('renderer');
             $result = $this->withSession([])->get($path);
